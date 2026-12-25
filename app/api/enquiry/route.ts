@@ -19,6 +19,7 @@ export async function POST(req: Request) {
       course,
       state,
       campaign,
+      source: campaign,
       university
     });
     console.log("MongoDB Save Success:", newEnquiry._id);
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
         params.append("state", state);
         params.append("university", university);
         params.append("campaign", campaign);
+        params.append("source", campaign); // ✅ source (shoolini_google) for Google Ads leads
        
         
         // Also include previous names as fallback

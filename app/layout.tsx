@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+// ✅ Google Ads tag ID (AW-XXXX) from .env.local
+const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -90,6 +93,27 @@ export default function RootLayout({
         <meta name="geo.region" content="IN" />
         <meta name="geo.placename" content="India" />
         <meta name="language" content="English" />
+
+        {/* ✅ Google Ads global site tag (gtag.js) — loads only if ID is set */}
+        {GOOGLE_ADS_ID && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){ window.dataLayer.push(arguments); }
+                  window.gtag = gtag;
+                  gtag('js', new Date());
+                  gtag('config', '${GOOGLE_ADS_ID}');
+                `,
+              }}
+            />
+          </>
+        )}
 
         {/* ✅ Schema Markup (Google Ranking Boost) */}
         <script

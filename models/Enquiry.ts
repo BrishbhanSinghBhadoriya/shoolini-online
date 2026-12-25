@@ -24,6 +24,9 @@ const EnquirySchema = new mongoose.Schema({
   campaign: {
     type: String,
   },
+  source: {
+    type: String, // e.g. "shoolini_google" (Google Ads) / "Meta_search"
+  },
   university: {
     type: String,
     default: "Shoolini University",

@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { trackGoogleAdsConversion } from "@/lib/gtag";
 
 interface HeroSectionProps {
   onOpenModal: () => void;
   campaign?: string;
 }
 
-const HeroSection = ({ onOpenModal, campaign = "Google_search" }: HeroSectionProps) => {
+const HeroSection = ({ onOpenModal, campaign = "shoolini_google" }: HeroSectionProps) => {
   const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
@@ -30,6 +31,9 @@ const HeroSection = ({ onOpenModal, campaign = "Google_search" }: HeroSectionPro
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
+    // ✅ Google Ads conversion (lead) — fires on every successful submit
+    trackGoogleAdsConversion();
 
     // 1. Redirect to thank-you page
     router.push("/thank-you");

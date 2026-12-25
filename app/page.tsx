@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <main>
       <Header onOpenModal={() => openModal()} />
-      <HeroSection onOpenModal={() => openModal()} />
+      <HeroSection onOpenModal={() => openModal()} campaign="shoolini_google" />
       <div id="approvals">
         <Accreditation />
       </div>
@@ -58,7 +58,7 @@ export default function Home() {
         isOpen={isModalOpen} 
         onClose={closeModal} 
         courseName={selectedCourse}
-        campaign="Google_search"
+        campaign="shoolini_google"
       />
 
       <StickyFooter onOpenModal={() => openModal()} />
