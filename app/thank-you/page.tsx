@@ -1,8 +1,12 @@
 import Link from "next/link";
+import GoogleAdsConversion from "../components/GoogleAdsConversion";
 
 export default function ThankYouPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      {/* ✅ Google Ads Lead_Submit conversion event */}
+      <GoogleAdsConversion />
+
       <div className="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 text-center animate-in fade-in zoom-in duration-500">
         <div className="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
           <svg

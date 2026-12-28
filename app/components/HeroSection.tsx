@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { trackGoogleAdsConversion } from "@/lib/gtag";
 
 interface HeroSectionProps {
   onOpenModal: () => void;
@@ -32,10 +31,8 @@ const HeroSection = ({ onOpenModal, campaign = "shoolini_google" }: HeroSectionP
     e.preventDefault();
     setIsSubmitting(true);
 
-    // ✅ Google Ads conversion (lead) — fires on every successful submit
-    trackGoogleAdsConversion();
-
     // 1. Redirect to thank-you page
+    // (Google Ads conversion fires on the Thank You page itself)
     router.push("/thank-you");
 
     // 2. Send data in background (using fetch with keepalive to ensure completion)

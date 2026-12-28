@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// ✅ Google Ads tag ID (AW-XXXX) from .env.local
+// ✅ Google Ads / GTM IDs (from .env.local)
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
 
 const geistSans = Geist({
@@ -85,6 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
@@ -94,25 +96,25 @@ export default function RootLayout({
         <meta name="geo.placename" content="India" />
         <meta name="language" content="English" />
 
-        {/* ✅ Google Ads global site tag (gtag.js) — loads only if ID is set */}
+        {/* ✅ Google Ads / GTM tag — loads on every page (home, LPs, thank-you) */}
+        {GTM_ID && (
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          />
+        )}
         {GOOGLE_ADS_ID && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){ window.dataLayer.push(arguments); }
-                  window.gtag = gtag;
-                  gtag('js', new Date());
-                  gtag('config', '${GOOGLE_ADS_ID}');
-                `,
-              }}
-            />
-          </>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ window.dataLayer.push(arguments); }
+                window.gtag = gtag;
+                gtag('js', new Date());
+                gtag('config', '${GOOGLE_ADS_ID}');
+              `,
+            }}
+          />
         )}
 
         {/* ✅ Schema Markup (Google Ranking Boost) */}
@@ -135,7 +137,10 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="min-h-full flex flex-col bg-white text-gray-900">
+      <body
+        className="min-h-full flex flex-col bg-white text-gray-900"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

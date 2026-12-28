@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { trackGoogleAdsConversion } from "@/lib/gtag";
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -43,10 +42,8 @@ const EnquiryModal = ({ isOpen, onClose, courseName = "", campaign = "" }: Enqui
     e.preventDefault();
     setIsSubmitting(true);
 
-    // ✅ Google Ads conversion (lead) — fires on every successful submit
-    trackGoogleAdsConversion();
-
     // 1. Close modal and redirect to thank you page
+    // (Google Ads conversion fires on the Thank You page itself)
     onClose();
     router.push("/thank-you");
 
